@@ -5,12 +5,21 @@ namespace Payroll
     public class Program
     {
         //static List to store all the employees
-        public static List<Employee> employees = new List<Employee>(); 
+        public static List<Employee> employees = new List<Employee>();
+        /// <summary>
+        /// Function to add Employee
+        /// </summary>
+        /// <param name="employee">Employee</param>
+        public static void AddEmployee(Employee employee)
+        {
+            employees.Add(employee);
+        }
+
         static void Main(string[] args)
         {
-            employees.Add(new FullTime{ID = 1,Name = "Rohit",Type="FullTime",BaseSalary = 50000});
-            employees.Add(new FullTime{ID = 2,Name = "Amit", Type="FullTime", BaseSalary = 300000});
-            employees.Add(new Contract{ID = 3,Name = "Sumit", Type="Contract", BaseSalary = 200000});
+            AddEmployee(new FullTime{ID = 1,Name = "Rohit",Type="FullTime",BaseSalary = 50000});
+            AddEmployee(new FullTime{ID = 2,Name = "Amit", Type="FullTime", BaseSalary = 300000});
+            AddEmployee(new Contract{ID = 3,Name = "Sumit", Type="Contract", BaseSalary = 200000});
 
             PayrollProcessor process = new PayrollProcessor(); //object  of PayrollProcessor
             process.SalaryProcessed += Notifications.HRNotification;
